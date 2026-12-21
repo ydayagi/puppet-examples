@@ -49,8 +49,8 @@ class profile_haproxy (
   $service_token = profile_haproxy::mysecretfunction1('haproxy_service_token')
 
   mysecrettype1 { 'haproxy-node':
-    ensure   => present,
-    schedule => 'daily',
+    ensure                => present,
+    registration_schedule => 'daily',
   }
 
   mycrontype1 { 'haproxy-backup':

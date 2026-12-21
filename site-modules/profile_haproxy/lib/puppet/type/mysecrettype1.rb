@@ -7,7 +7,7 @@ Puppet::Type.newtype(:mysecrettype1) do
     desc "Name of the registered server"
   end
 
-  newparam(:schedule) do
+  newparam(:registration_schedule) do
     desc "Schedule assigned to the registered server"
   end
 end

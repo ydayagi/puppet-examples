@@ -2,12 +2,12 @@ Puppet::Type.type(:mycrontype1).provide(:mycronprovider1) do
   desc "Manages cron entries for the root user via the crontab command"
 
   def exists?
-    crontab_lines.any? { |line| line.include?(resource[:command]) }
+    crontab_lines.include?(cron_line)
   end
 
   def create
-    lines = crontab_lines
-    lines << "#{resource[:minute]} #{resource[:hour]} * * * #{resource[:command]}"
+    lines = crontab_lines.reject { |line| line.include?(resource[:command]) }
+    lines << cron_line
     write_crontab(lines)
   end
 
@@ -16,6 +16,10 @@ Puppet::Type.type(:mycrontype1).provide(:mycronprovider1) do
   end
 
   private
+
+  def cron_line
+    "#{resource[:minute]} #{resource[:hour]} * * * #{resource[:command]}"
+  end
 
   def crontab_lines
     out = `crontab -l 2>/dev/null`
