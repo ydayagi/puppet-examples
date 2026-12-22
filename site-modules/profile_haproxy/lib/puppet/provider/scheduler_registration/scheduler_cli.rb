@@ -1,4 +1,4 @@
-Puppet::Type.type(:mysecrettype1).provide(:mysecretprovider1) do
+Puppet::Type.type(:scheduler_registration).provide(:scheduler_cli) do
   desc "Registers servers in the Enterprise Scheduler platform via the proprietary schedulerctl CLI"
 
   SCHEDULERCTL = '/usr/local/bin/schedulerctl'
@@ -16,7 +16,7 @@ Puppet::Type.type(:mysecrettype1).provide(:mysecretprovider1) do
 
   def create
     return unless scheduler_available?
-    system(SCHEDULERCTL, 'register', resource[:name], '--schedule', resource[:schedule]) or raise "Failed to register #{resource[:name]}"
+    system(SCHEDULERCTL, 'register', resource[:name], '--schedule', resource[:registration_schedule]) or raise "Failed to register #{resource[:name]}"
   end
 
   def destroy

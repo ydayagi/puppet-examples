@@ -1,4 +1,4 @@
-Puppet::Type.type(:mycrontype1).provide(:mycronprovider1) do
+Puppet::Type.type(:haproxy_backup_cron).provide(:crontab) do
   desc "Manages cron entries for the root user via the crontab command"
 
   def exists?

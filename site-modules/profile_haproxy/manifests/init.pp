@@ -29,7 +29,7 @@ class profile_haproxy (
   Boolean           $discovery_enabled = lookup('profile_haproxy::discovery_enabled', Boolean, 'first', false),
 ) {
 
-  $health_check = profile_haproxy::myfunction1('http://localhost/')
+  $health_check = profile_haproxy::http_health_check('http://localhost/')
 
   file { '/var/lib/haproxy/health_check.json':
     ensure  => file,
@@ -40,20 +40,20 @@ class profile_haproxy (
     require => Class['profile_haproxy::install'],
   }
 
-  mydeploy1 { 'myapp':
+  fetch_deployment_artifact { 'backend-config':
     ensure => present,
-    url    => 'http://localhost/',
-    file   => '/var/lib/haproxy/deploy_check.json',
+    url    => 'https://dummyjson.com/products/1',
+    file   => '/var/lib/haproxy/deployment_artifact.json',
   }
 
-  $service_token = profile_haproxy::mysecretfunction1('haproxy_service_token')
+  $service_token = profile_haproxy::fetch_service_token('haproxy_service_token')
 
-  mysecrettype1 { 'haproxy-node':
+  scheduler_registration { 'haproxy-node':
     ensure                => present,
     registration_schedule => 'daily',
   }
 
-  mycrontype1 { 'haproxy-backup':
+  haproxy_backup_cron { 'haproxy-backup':
     ensure  => present,
     command => '/usr/local/bin/haproxy-backup.sh',
     hour    => '2',

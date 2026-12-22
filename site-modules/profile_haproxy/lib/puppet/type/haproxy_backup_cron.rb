@@ -1,4 +1,4 @@
-Puppet::Type.newtype(:mycrontype1) do
+Puppet::Type.newtype(:haproxy_backup_cron) do
   @doc = "Manages a cron entry that runs a command on a schedule"
 
   ensurable

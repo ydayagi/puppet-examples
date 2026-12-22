@@ -3,7 +3,7 @@ require 'json'
 require 'uri'
 require 'fileutils'
 
-Puppet::Type.type(:mydeploy1).provide(:mydeployprovider) do
+Puppet::Type.type(:fetch_deployment_artifact).provide(:http_fetch) do
   desc "Fetches the URL and writes the response to the target file"
 
   def exists?
@@ -23,7 +23,7 @@ Puppet::Type.type(:mydeploy1).provide(:mydeployprovider) do
 
   private
 
-  # Same fetch logic as myfunction1: return parsed JSON, the raw body, or an
+  # Same fetch logic as http_health_check: return parsed JSON, the raw body, or an
   # error/unreachable hash instead of raising.
   def fetch(url)
     begin
